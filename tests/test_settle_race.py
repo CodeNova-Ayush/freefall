@@ -250,6 +250,7 @@ def test_ring_reused_frame_id_gets_a_fresh_metadata_grace(monkeypatch):
     frame's expired deadline."""
     import freefall.capture.ring as ring_mod
 
+    # This patch forces an ID collision only while ring.py calls bare id() instead of builtins.id().
     monkeypatch.setattr(ring_mod, "id", lambda _obj: 42, raising=False)
 
     async def go():
